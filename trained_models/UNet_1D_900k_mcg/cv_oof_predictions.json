@@ -1,0 +1,1512 @@
+{
+  "summary": {
+    "p_on": {
+      "n": 43,
+      "miss": 0,
+      "bias_ms": -4.0,
+      "robust_sd_ms": 17.7912,
+      "mae_ms": 16.27906976744186,
+      "p90_ms": 28.0
+    },
+    "p_off": {
+      "n": 43,
+      "miss": 0,
+      "bias_ms": 4.0,
+      "robust_sd_ms": 11.8608,
+      "mae_ms": 14.604651162790697,
+      "p90_ms": 32.0
+    },
+    "qrs_on": {
+      "n": 47,
+      "miss": 0,
+      "bias_ms": 0.0,
+      "robust_sd_ms": 5.9304,
+      "mae_ms": 3.74468085106383,
+      "p90_ms": 8.0
+    },
+    "qrs_off": {
+      "n": 47,
+      "miss": 0,
+      "bias_ms": 0.0,
+      "robust_sd_ms": 5.9304,
+      "mae_ms": 6.212765957446808,
+      "p90_ms": 16.0
+    },
+    "t_on": {
+      "n": 47,
+      "miss": 0,
+      "bias_ms": -4.0,
+      "robust_sd_ms": 17.7912,
+      "mae_ms": 18.04255319148936,
+      "p90_ms": 33.599999999999994
+    },
+    "t_off": {
+      "n": 47,
+      "miss": 0,
+      "bias_ms": -8.0,
+      "robust_sd_ms": 17.7912,
+      "mae_ms": 21.95744680851064,
+      "p90_ms": 45.599999999999994
+    }
+  },
+  "flags": {
+    "p_weak": 7
+  },
+  "recordings": [
+    {
+      "rec_id": "P002_S00",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 44.0,
+        "t_on": 144.0,
+        "t_off": 332.0,
+        "p_on": -192.0,
+        "p_off": -108.0
+      },
+      "override_ms": {
+        "p_on": -200.0,
+        "p_off": -120.0,
+        "qrs_on": -40.0,
+        "qrs_off": 44.0,
+        "t_on": 136.0,
+        "t_off": 372.0
+      },
+      "errors_ms": {
+        "p_on": 8.0,
+        "p_off": 12.0,
+        "qrs_on": 0.0,
+        "qrs_off": 0.0,
+        "t_on": 8.0,
+        "t_off": -40.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P004_S02",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -48.0,
+        "qrs_off": 48.0,
+        "t_on": 172.0,
+        "t_off": 360.0,
+        "p_on": -192.0,
+        "p_off": -108.0
+      },
+      "override_ms": {
+        "p_on": -192.0,
+        "p_off": -120.0,
+        "qrs_on": -48.0,
+        "qrs_off": 40.0,
+        "t_on": 172.0,
+        "t_off": 360.0
+      },
+      "errors_ms": {
+        "p_on": 0.0,
+        "p_off": 12.0,
+        "qrs_on": 0.0,
+        "qrs_off": 8.0,
+        "t_on": 0.0,
+        "t_off": 0.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P011_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -48.0,
+        "qrs_off": 44.0,
+        "t_on": 152.0,
+        "t_off": 312.0,
+        "p_on": -180.0,
+        "p_off": -104.0
+      },
+      "override_ms": {
+        "p_on": -204.0,
+        "p_off": -144.0,
+        "qrs_on": -48.0,
+        "qrs_off": 48.0,
+        "t_on": 152.0,
+        "t_off": 316.0
+      },
+      "errors_ms": {
+        "p_on": 24.0,
+        "p_off": 40.0,
+        "qrs_on": 0.0,
+        "qrs_off": -4.0,
+        "t_on": 0.0,
+        "t_off": -4.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P013_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -48.0,
+        "qrs_off": 36.0,
+        "t_on": 172.0,
+        "t_off": 352.0,
+        "p_on": -204.0,
+        "p_off": -116.0
+      },
+      "override_ms": {
+        "p_on": -200.0,
+        "p_off": -120.0,
+        "qrs_on": -52.0,
+        "qrs_off": 36.0,
+        "t_on": 208.0,
+        "t_off": 396.0
+      },
+      "errors_ms": {
+        "p_on": -4.0,
+        "p_off": 4.0,
+        "qrs_on": 4.0,
+        "qrs_off": 0.0,
+        "t_on": -36.0,
+        "t_off": -44.0
+      },
+      "flags": [
+        "p_weak"
+      ]
+    },
+    {
+      "rec_id": "P022_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -32.0,
+        "qrs_off": 64.0,
+        "t_on": 192.0,
+        "t_off": 392.0,
+        "p_on": -180.0,
+        "p_off": -88.0
+      },
+      "override_ms": {
+        "p_on": -204.0,
+        "p_off": -120.0,
+        "qrs_on": -28.0,
+        "qrs_off": 56.0,
+        "t_on": 168.0,
+        "t_off": 440.0
+      },
+      "errors_ms": {
+        "p_on": 24.0,
+        "p_off": 32.0,
+        "qrs_on": -4.0,
+        "qrs_off": 8.0,
+        "t_on": 24.0,
+        "t_off": -48.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P041_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 48.0,
+        "t_on": 164.0,
+        "t_off": 352.0,
+        "p_on": -196.0,
+        "p_off": -100.0
+      },
+      "override_ms": {
+        "p_on": -184.0,
+        "p_off": -92.0,
+        "qrs_on": -40.0,
+        "qrs_off": 40.0,
+        "t_on": 196.0,
+        "t_off": 428.0
+      },
+      "errors_ms": {
+        "p_on": -12.0,
+        "p_off": -8.0,
+        "qrs_on": 0.0,
+        "qrs_off": 8.0,
+        "t_on": -32.0,
+        "t_off": -76.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P049_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -36.0,
+        "qrs_off": 36.0,
+        "t_on": 116.0,
+        "t_off": 284.0,
+        "p_on": -164.0,
+        "p_off": -88.0
+      },
+      "override_ms": {
+        "p_on": -156.0,
+        "p_off": -96.0,
+        "qrs_on": -32.0,
+        "qrs_off": 32.0,
+        "t_on": 116.0,
+        "t_off": 304.0
+      },
+      "errors_ms": {
+        "p_on": -8.0,
+        "p_off": 8.0,
+        "qrs_on": -4.0,
+        "qrs_off": 4.0,
+        "t_on": 0.0,
+        "t_off": -20.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P050_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 60.0,
+        "t_on": 260.0,
+        "t_off": 304.0,
+        "p_on": -200.0,
+        "p_off": -124.0
+      },
+      "override_ms": {
+        "p_on": -184.0,
+        "p_off": -148.0,
+        "qrs_on": -36.0,
+        "qrs_off": 36.0,
+        "t_on": 72.0,
+        "t_off": 188.0
+      },
+      "errors_ms": {
+        "p_on": -16.0,
+        "p_off": 24.0,
+        "qrs_on": -4.0,
+        "qrs_off": 24.0,
+        "t_on": 188.0,
+        "t_off": 116.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P057_S01",
+      "cohort": "2026",
+      "has_p_override": false,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 44.0,
+        "t_on": 172.0,
+        "t_off": 364.0,
+        "p_on": -184.0,
+        "p_off": -104.0
+      },
+      "override_ms": {
+        "qrs_on": -36.0,
+        "qrs_off": 40.0,
+        "t_on": 168.0,
+        "t_off": 372.0
+      },
+      "errors_ms": {
+        "qrs_on": -4.0,
+        "qrs_off": 4.0,
+        "t_on": 4.0,
+        "t_off": -8.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P062_S01",
+      "cohort": "2026",
+      "has_p_override": false,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 72.0,
+        "t_on": 196.0,
+        "t_off": 436.0,
+        "p_on": -236.0,
+        "p_off": -136.0
+      },
+      "override_ms": {
+        "qrs_on": -24.0,
+        "qrs_off": 68.0,
+        "t_on": 248.0,
+        "t_off": 476.0
+      },
+      "errors_ms": {
+        "qrs_on": -16.0,
+        "qrs_off": 4.0,
+        "t_on": -52.0,
+        "t_off": -40.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P001_S00",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -44.0,
+        "qrs_off": 36.0,
+        "t_on": 140.0,
+        "t_off": 328.0,
+        "p_on": -192.0,
+        "p_off": -112.0
+      },
+      "override_ms": {
+        "p_on": -224.0,
+        "p_off": -144.0,
+        "qrs_on": -48.0,
+        "qrs_off": 28.0,
+        "t_on": 136.0,
+        "t_off": 316.0
+      },
+      "errors_ms": {
+        "p_on": 32.0,
+        "p_off": 32.0,
+        "qrs_on": 4.0,
+        "qrs_off": 8.0,
+        "t_on": 4.0,
+        "t_off": 12.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P008_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -44.0,
+        "qrs_off": 44.0,
+        "t_on": 128.0,
+        "t_off": 316.0,
+        "p_on": -168.0,
+        "p_off": -96.0
+      },
+      "override_ms": {
+        "p_on": -140.0,
+        "p_off": -76.0,
+        "qrs_on": -44.0,
+        "qrs_off": 36.0,
+        "t_on": 144.0,
+        "t_off": 324.0
+      },
+      "errors_ms": {
+        "p_on": -28.0,
+        "p_off": -20.0,
+        "qrs_on": 0.0,
+        "qrs_off": 8.0,
+        "t_on": -16.0,
+        "t_off": -8.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P015_S01",
+      "cohort": "2024",
+      "has_p_override": false,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -36.0,
+        "qrs_off": 104.0,
+        "t_on": 168.0,
+        "t_off": 324.0,
+        "p_on": -140.0,
+        "p_off": -80.0
+      },
+      "override_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 124.0,
+        "t_on": 164.0,
+        "t_off": 332.0
+      },
+      "errors_ms": {
+        "qrs_on": 4.0,
+        "qrs_off": -20.0,
+        "t_on": 4.0,
+        "t_off": -8.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P025_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -32.0,
+        "qrs_off": 68.0,
+        "t_on": 228.0,
+        "t_off": 408.0,
+        "p_on": -196.0,
+        "p_off": -100.0
+      },
+      "override_ms": {
+        "p_on": -196.0,
+        "p_off": -128.0,
+        "qrs_on": -32.0,
+        "qrs_off": 80.0,
+        "t_on": 224.0,
+        "t_off": 428.0
+      },
+      "errors_ms": {
+        "p_on": 0.0,
+        "p_off": 28.0,
+        "qrs_on": 0.0,
+        "qrs_off": -12.0,
+        "t_on": 4.0,
+        "t_off": -20.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P034_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -28.0,
+        "qrs_off": 32.0,
+        "t_on": 100.0,
+        "t_off": 300.0,
+        "p_on": -160.0,
+        "p_off": -88.0
+      },
+      "override_ms": {
+        "p_on": -176.0,
+        "p_off": -96.0,
+        "qrs_on": -32.0,
+        "qrs_off": 32.0,
+        "t_on": 100.0,
+        "t_off": 280.0
+      },
+      "errors_ms": {
+        "p_on": 16.0,
+        "p_off": 8.0,
+        "qrs_on": 4.0,
+        "qrs_off": 0.0,
+        "t_on": 0.0,
+        "t_off": 20.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P051_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -36.0,
+        "qrs_off": 32.0,
+        "t_on": 116.0,
+        "t_off": 304.0,
+        "p_on": -164.0,
+        "p_off": -88.0
+      },
+      "override_ms": {
+        "p_on": -164.0,
+        "p_off": -92.0,
+        "qrs_on": -32.0,
+        "qrs_off": 36.0,
+        "t_on": 120.0,
+        "t_off": 316.0
+      },
+      "errors_ms": {
+        "p_on": 0.0,
+        "p_off": 4.0,
+        "qrs_on": -4.0,
+        "qrs_off": -4.0,
+        "t_on": -4.0,
+        "t_off": -12.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P059_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 40.0,
+        "t_on": 124.0,
+        "t_off": 328.0,
+        "p_on": -192.0,
+        "p_off": -112.0
+      },
+      "override_ms": {
+        "p_on": -188.0,
+        "p_off": -120.0,
+        "qrs_on": -36.0,
+        "qrs_off": 40.0,
+        "t_on": 124.0,
+        "t_off": 328.0
+      },
+      "errors_ms": {
+        "p_on": -4.0,
+        "p_off": 8.0,
+        "qrs_on": -4.0,
+        "qrs_off": 0.0,
+        "t_on": 0.0,
+        "t_off": 0.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P060_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -48.0,
+        "qrs_off": 32.0,
+        "t_on": 100.0,
+        "t_off": 308.0,
+        "p_on": -188.0,
+        "p_off": -112.0
+      },
+      "override_ms": {
+        "p_on": -176.0,
+        "p_off": -100.0,
+        "qrs_on": -48.0,
+        "qrs_off": 28.0,
+        "t_on": 116.0,
+        "t_off": 296.0
+      },
+      "errors_ms": {
+        "p_on": -12.0,
+        "p_off": -12.0,
+        "qrs_on": 0.0,
+        "qrs_off": 4.0,
+        "t_on": -16.0,
+        "t_off": 12.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P061_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -36.0,
+        "qrs_off": 36.0,
+        "t_on": 152.0,
+        "t_off": 320.0,
+        "p_on": -216.0,
+        "p_off": -124.0
+      },
+      "override_ms": {
+        "p_on": -232.0,
+        "p_off": -132.0,
+        "qrs_on": -36.0,
+        "qrs_off": 40.0,
+        "t_on": 160.0,
+        "t_off": 328.0
+      },
+      "errors_ms": {
+        "p_on": 16.0,
+        "p_off": 8.0,
+        "qrs_on": 0.0,
+        "qrs_off": -4.0,
+        "t_on": -8.0,
+        "t_off": -8.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P064_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -36.0,
+        "qrs_off": 44.0,
+        "t_on": 136.0,
+        "t_off": 336.0,
+        "p_on": -196.0,
+        "p_off": -116.0
+      },
+      "override_ms": {
+        "p_on": -224.0,
+        "p_off": -128.0,
+        "qrs_on": -28.0,
+        "qrs_off": 48.0,
+        "t_on": 132.0,
+        "t_off": 348.0
+      },
+      "errors_ms": {
+        "p_on": 28.0,
+        "p_off": 12.0,
+        "qrs_on": -8.0,
+        "qrs_off": -4.0,
+        "t_on": 4.0,
+        "t_off": -12.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P005_S00",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -44.0,
+        "qrs_off": 52.0,
+        "t_on": 164.0,
+        "t_off": 328.0,
+        "p_on": -192.0,
+        "p_off": -104.0
+      },
+      "override_ms": {
+        "p_on": -204.0,
+        "p_off": -92.0,
+        "qrs_on": -48.0,
+        "qrs_off": 56.0,
+        "t_on": 176.0,
+        "t_off": 324.0
+      },
+      "errors_ms": {
+        "p_on": 12.0,
+        "p_off": -12.0,
+        "qrs_on": 4.0,
+        "qrs_off": -4.0,
+        "t_on": -12.0,
+        "t_off": 4.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P007_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 44.0,
+        "t_on": 156.0,
+        "t_off": 348.0,
+        "p_on": -188.0,
+        "p_off": -112.0
+      },
+      "override_ms": {
+        "p_on": -180.0,
+        "p_off": -80.0,
+        "qrs_on": -32.0,
+        "qrs_off": 36.0,
+        "t_on": 148.0,
+        "t_off": 324.0
+      },
+      "errors_ms": {
+        "p_on": -8.0,
+        "p_off": -32.0,
+        "qrs_on": -8.0,
+        "qrs_off": 8.0,
+        "t_on": 8.0,
+        "t_off": 24.0
+      },
+      "flags": [
+        "p_weak"
+      ]
+    },
+    {
+      "rec_id": "P014_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -44.0,
+        "qrs_off": 44.0,
+        "t_on": 108.0,
+        "t_off": 296.0,
+        "p_on": -192.0,
+        "p_off": -108.0
+      },
+      "override_ms": {
+        "p_on": -200.0,
+        "p_off": -120.0,
+        "qrs_on": -48.0,
+        "qrs_off": 44.0,
+        "t_on": 76.0,
+        "t_off": 276.0
+      },
+      "errors_ms": {
+        "p_on": 8.0,
+        "p_off": 12.0,
+        "qrs_on": 4.0,
+        "qrs_off": 0.0,
+        "t_on": 32.0,
+        "t_off": 20.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P027_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -36.0,
+        "qrs_off": 32.0,
+        "t_on": 160.0,
+        "t_off": 356.0,
+        "p_on": -180.0,
+        "p_off": -100.0
+      },
+      "override_ms": {
+        "p_on": -204.0,
+        "p_off": -116.0,
+        "qrs_on": -36.0,
+        "qrs_off": 36.0,
+        "t_on": 184.0,
+        "t_off": 332.0
+      },
+      "errors_ms": {
+        "p_on": 24.0,
+        "p_off": 16.0,
+        "qrs_on": 0.0,
+        "qrs_off": -4.0,
+        "t_on": -24.0,
+        "t_off": 24.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P033_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 44.0,
+        "t_on": 152.0,
+        "t_off": 324.0,
+        "p_on": -176.0,
+        "p_off": -96.0
+      },
+      "override_ms": {
+        "p_on": -168.0,
+        "p_off": -108.0,
+        "qrs_on": -36.0,
+        "qrs_off": 64.0,
+        "t_on": 184.0,
+        "t_off": 308.0
+      },
+      "errors_ms": {
+        "p_on": -8.0,
+        "p_off": 12.0,
+        "qrs_on": -4.0,
+        "qrs_off": -20.0,
+        "t_on": -32.0,
+        "t_off": 16.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P048_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -44.0,
+        "qrs_off": 32.0,
+        "t_on": 116.0,
+        "t_off": 332.0,
+        "p_on": -184.0,
+        "p_off": -104.0
+      },
+      "override_ms": {
+        "p_on": -180.0,
+        "p_off": -100.0,
+        "qrs_on": -48.0,
+        "qrs_off": 40.0,
+        "t_on": 120.0,
+        "t_off": 320.0
+      },
+      "errors_ms": {
+        "p_on": -4.0,
+        "p_off": -4.0,
+        "qrs_on": 4.0,
+        "qrs_off": -8.0,
+        "t_on": -4.0,
+        "t_off": 12.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P053_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -48.0,
+        "qrs_off": 44.0,
+        "t_on": 128.0,
+        "t_off": 300.0,
+        "p_on": -200.0,
+        "p_off": -112.0
+      },
+      "override_ms": {
+        "p_on": -188.0,
+        "p_off": -100.0,
+        "qrs_on": -44.0,
+        "qrs_off": 44.0,
+        "t_on": 164.0,
+        "t_off": 340.0
+      },
+      "errors_ms": {
+        "p_on": -12.0,
+        "p_off": -12.0,
+        "qrs_on": -4.0,
+        "qrs_off": 0.0,
+        "t_on": -36.0,
+        "t_off": -40.0
+      },
+      "flags": [
+        "p_weak"
+      ]
+    },
+    {
+      "rec_id": "P054_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 44.0,
+        "t_on": 144.0,
+        "t_off": 344.0,
+        "p_on": -204.0,
+        "p_off": -112.0
+      },
+      "override_ms": {
+        "p_on": -188.0,
+        "p_off": -112.0,
+        "qrs_on": -40.0,
+        "qrs_off": 44.0,
+        "t_on": 120.0,
+        "t_off": 340.0
+      },
+      "errors_ms": {
+        "p_on": -16.0,
+        "p_off": 0.0,
+        "qrs_on": 0.0,
+        "qrs_off": 0.0,
+        "t_on": 24.0,
+        "t_off": 4.0
+      },
+      "flags": [
+        "p_weak"
+      ]
+    },
+    {
+      "rec_id": "P058_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 36.0,
+        "t_on": 148.0,
+        "t_off": 360.0,
+        "p_on": -188.0,
+        "p_off": -104.0
+      },
+      "override_ms": {
+        "p_on": -172.0,
+        "p_off": -92.0,
+        "qrs_on": -32.0,
+        "qrs_off": 40.0,
+        "t_on": 140.0,
+        "t_off": 384.0
+      },
+      "errors_ms": {
+        "p_on": -16.0,
+        "p_off": -12.0,
+        "qrs_on": -8.0,
+        "qrs_off": -4.0,
+        "t_on": 8.0,
+        "t_off": -24.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P009_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 44.0,
+        "t_on": 164.0,
+        "t_off": 352.0,
+        "p_on": -180.0,
+        "p_off": -100.0
+      },
+      "override_ms": {
+        "p_on": -188.0,
+        "p_off": -112.0,
+        "qrs_on": -40.0,
+        "qrs_off": 60.0,
+        "t_on": 172.0,
+        "t_off": 372.0
+      },
+      "errors_ms": {
+        "p_on": 8.0,
+        "p_off": 12.0,
+        "qrs_on": 0.0,
+        "qrs_off": -16.0,
+        "t_on": -8.0,
+        "t_off": -20.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P017_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -44.0,
+        "qrs_off": 40.0,
+        "t_on": 124.0,
+        "t_off": 300.0,
+        "p_on": -192.0,
+        "p_off": -108.0
+      },
+      "override_ms": {
+        "p_on": -204.0,
+        "p_off": -108.0,
+        "qrs_on": -48.0,
+        "qrs_off": 40.0,
+        "t_on": 100.0,
+        "t_off": 284.0
+      },
+      "errors_ms": {
+        "p_on": 12.0,
+        "p_off": 0.0,
+        "qrs_on": 4.0,
+        "qrs_off": 0.0,
+        "t_on": 24.0,
+        "t_off": 16.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P028_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -44.0,
+        "qrs_off": 40.0,
+        "t_on": 172.0,
+        "t_off": 388.0,
+        "p_on": -200.0,
+        "p_off": -116.0
+      },
+      "override_ms": {
+        "p_on": -196.0,
+        "p_off": -108.0,
+        "qrs_on": -44.0,
+        "qrs_off": 40.0,
+        "t_on": 184.0,
+        "t_off": 380.0
+      },
+      "errors_ms": {
+        "p_on": -4.0,
+        "p_off": -8.0,
+        "qrs_on": 0.0,
+        "qrs_off": 0.0,
+        "t_on": -12.0,
+        "t_off": 8.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P029_S01",
+      "cohort": "2024",
+      "has_p_override": false,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 60.0,
+        "t_on": 172.0,
+        "t_off": 360.0,
+        "p_on": -192.0,
+        "p_off": -104.0
+      },
+      "override_ms": {
+        "qrs_on": -32.0,
+        "qrs_off": 76.0,
+        "t_on": 212.0,
+        "t_off": 440.0
+      },
+      "errors_ms": {
+        "qrs_on": -8.0,
+        "qrs_off": -16.0,
+        "t_on": -40.0,
+        "t_off": -80.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P036_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -44.0,
+        "qrs_off": 52.0,
+        "t_on": 152.0,
+        "t_off": 328.0,
+        "p_on": -204.0,
+        "p_off": -128.0
+      },
+      "override_ms": {
+        "p_on": -232.0,
+        "p_off": -148.0,
+        "qrs_on": -36.0,
+        "qrs_off": 60.0,
+        "t_on": 156.0,
+        "t_off": 324.0
+      },
+      "errors_ms": {
+        "p_on": 28.0,
+        "p_off": 20.0,
+        "qrs_on": -8.0,
+        "qrs_off": -8.0,
+        "t_on": -4.0,
+        "t_off": 4.0
+      },
+      "flags": [
+        "p_weak"
+      ]
+    },
+    {
+      "rec_id": "P044_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 40.0,
+        "t_on": 156.0,
+        "t_off": 368.0,
+        "p_on": -192.0,
+        "p_off": -96.0
+      },
+      "override_ms": {
+        "p_on": -184.0,
+        "p_off": -100.0,
+        "qrs_on": -36.0,
+        "qrs_off": 44.0,
+        "t_on": 168.0,
+        "t_off": 368.0
+      },
+      "errors_ms": {
+        "p_on": -8.0,
+        "p_off": 4.0,
+        "qrs_on": -4.0,
+        "qrs_off": -4.0,
+        "t_on": -12.0,
+        "t_off": 0.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P046_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -44.0,
+        "qrs_off": 36.0,
+        "t_on": 148.0,
+        "t_off": 376.0,
+        "p_on": -208.0,
+        "p_off": -108.0
+      },
+      "override_ms": {
+        "p_on": -204.0,
+        "p_off": -100.0,
+        "qrs_on": -44.0,
+        "qrs_off": 36.0,
+        "t_on": 152.0,
+        "t_off": 384.0
+      },
+      "errors_ms": {
+        "p_on": -4.0,
+        "p_off": -8.0,
+        "qrs_on": 0.0,
+        "qrs_off": 0.0,
+        "t_on": -4.0,
+        "t_off": -8.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P047_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -68.0,
+        "qrs_off": 72.0,
+        "t_on": 172.0,
+        "t_off": 496.0,
+        "p_on": -300.0,
+        "p_off": -196.0
+      },
+      "override_ms": {
+        "p_on": -224.0,
+        "p_off": -160.0,
+        "qrs_on": -68.0,
+        "qrs_off": 64.0,
+        "t_on": 156.0,
+        "t_off": 508.0
+      },
+      "errors_ms": {
+        "p_on": -76.0,
+        "p_off": -36.0,
+        "qrs_on": 0.0,
+        "qrs_off": 8.0,
+        "t_on": 16.0,
+        "t_off": -12.0
+      },
+      "flags": [
+        "p_weak"
+      ]
+    },
+    {
+      "rec_id": "P056_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -36.0,
+        "qrs_off": 48.0,
+        "t_on": 152.0,
+        "t_off": 376.0,
+        "p_on": -188.0,
+        "p_off": -104.0
+      },
+      "override_ms": {
+        "p_on": -168.0,
+        "p_off": -100.0,
+        "qrs_on": -28.0,
+        "qrs_off": 52.0,
+        "t_on": 132.0,
+        "t_off": 396.0
+      },
+      "errors_ms": {
+        "p_on": -20.0,
+        "p_off": -4.0,
+        "qrs_on": -8.0,
+        "qrs_off": -4.0,
+        "t_on": 20.0,
+        "t_off": -20.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P010_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 40.0,
+        "t_on": 180.0,
+        "t_off": 408.0,
+        "p_on": -196.0,
+        "p_off": -112.0
+      },
+      "override_ms": {
+        "p_on": -172.0,
+        "p_off": -84.0,
+        "qrs_on": -36.0,
+        "qrs_off": 36.0,
+        "t_on": 188.0,
+        "t_off": 420.0
+      },
+      "errors_ms": {
+        "p_on": -24.0,
+        "p_off": -28.0,
+        "qrs_on": -4.0,
+        "qrs_off": 4.0,
+        "t_on": -8.0,
+        "t_off": -12.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P012_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -44.0,
+        "qrs_off": 44.0,
+        "t_on": 140.0,
+        "t_off": 376.0,
+        "p_on": -196.0,
+        "p_off": -108.0
+      },
+      "override_ms": {
+        "p_on": -196.0,
+        "p_off": -108.0,
+        "qrs_on": -36.0,
+        "qrs_off": 48.0,
+        "t_on": 144.0,
+        "t_off": 384.0
+      },
+      "errors_ms": {
+        "p_on": 0.0,
+        "p_off": 0.0,
+        "qrs_on": -8.0,
+        "qrs_off": -4.0,
+        "t_on": -4.0,
+        "t_off": -8.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P016_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -44.0,
+        "qrs_off": 108.0,
+        "t_on": 196.0,
+        "t_off": 392.0,
+        "p_on": -196.0,
+        "p_off": -132.0
+      },
+      "override_ms": {
+        "p_on": -128.0,
+        "p_off": -68.0,
+        "qrs_on": -36.0,
+        "qrs_off": 124.0,
+        "t_on": 212.0,
+        "t_off": 384.0
+      },
+      "errors_ms": {
+        "p_on": -68.0,
+        "p_off": -64.0,
+        "qrs_on": -8.0,
+        "qrs_off": -16.0,
+        "t_on": -16.0,
+        "t_off": 8.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P024_S01",
+      "cohort": "2024",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -44.0,
+        "qrs_off": 48.0,
+        "t_on": 160.0,
+        "t_off": 336.0,
+        "p_on": -180.0,
+        "p_off": -100.0
+      },
+      "override_ms": {
+        "p_on": -168.0,
+        "p_off": -88.0,
+        "qrs_on": -44.0,
+        "qrs_off": 48.0,
+        "t_on": 180.0,
+        "t_off": 336.0
+      },
+      "errors_ms": {
+        "p_on": -12.0,
+        "p_off": -12.0,
+        "qrs_on": 0.0,
+        "qrs_off": 0.0,
+        "t_on": -20.0,
+        "t_off": 0.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P039_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -48.0,
+        "qrs_off": 56.0,
+        "t_on": 156.0,
+        "t_off": 340.0,
+        "p_on": -208.0,
+        "p_off": -120.0
+      },
+      "override_ms": {
+        "p_on": -204.0,
+        "p_off": -132.0,
+        "qrs_on": -40.0,
+        "qrs_off": 72.0,
+        "t_on": 172.0,
+        "t_off": 344.0
+      },
+      "errors_ms": {
+        "p_on": -4.0,
+        "p_off": 12.0,
+        "qrs_on": -8.0,
+        "qrs_off": -16.0,
+        "t_on": -16.0,
+        "t_off": -4.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P042_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -40.0,
+        "qrs_off": 36.0,
+        "t_on": 172.0,
+        "t_off": 368.0,
+        "p_on": -184.0,
+        "p_off": -108.0
+      },
+      "override_ms": {
+        "p_on": -196.0,
+        "p_off": -112.0,
+        "qrs_on": -44.0,
+        "qrs_off": 28.0,
+        "t_on": 160.0,
+        "t_off": 360.0
+      },
+      "errors_ms": {
+        "p_on": 12.0,
+        "p_off": 4.0,
+        "qrs_on": 4.0,
+        "qrs_off": 8.0,
+        "t_on": 12.0,
+        "t_off": 8.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P045_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -36.0,
+        "qrs_off": 36.0,
+        "t_on": 256.0,
+        "t_off": 480.0,
+        "p_on": -208.0,
+        "p_off": -100.0
+      },
+      "override_ms": {
+        "p_on": -180.0,
+        "p_off": -84.0,
+        "qrs_on": -40.0,
+        "qrs_off": 32.0,
+        "t_on": 260.0,
+        "t_off": 464.0
+      },
+      "errors_ms": {
+        "p_on": -28.0,
+        "p_off": -16.0,
+        "qrs_on": 4.0,
+        "qrs_off": 4.0,
+        "t_on": -4.0,
+        "t_off": 16.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P052_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -56.0,
+        "qrs_off": 36.0,
+        "t_on": 148.0,
+        "t_off": 364.0,
+        "p_on": -224.0,
+        "p_off": -132.0
+      },
+      "override_ms": {
+        "p_on": -192.0,
+        "p_off": -144.0,
+        "qrs_on": -48.0,
+        "qrs_off": 28.0,
+        "t_on": 116.0,
+        "t_off": 380.0
+      },
+      "errors_ms": {
+        "p_on": -32.0,
+        "p_off": 12.0,
+        "qrs_on": -8.0,
+        "qrs_off": 8.0,
+        "t_on": 32.0,
+        "t_off": -16.0
+      },
+      "flags": []
+    },
+    {
+      "rec_id": "P055_S01",
+      "cohort": "2026",
+      "has_p_override": true,
+      "p_predicted": true,
+      "bounds_ms": {
+        "qrs_on": -32.0,
+        "qrs_off": 40.0,
+        "t_on": 168.0,
+        "t_off": 336.0,
+        "p_on": -172.0,
+        "p_off": -96.0
+      },
+      "override_ms": {
+        "p_on": -192.0,
+        "p_off": -92.0,
+        "qrs_on": -32.0,
+        "qrs_off": 40.0,
+        "t_on": 180.0,
+        "t_off": 452.0
+      },
+      "errors_ms": {
+        "p_on": 20.0,
+        "p_off": -4.0,
+        "qrs_on": 0.0,
+        "qrs_off": 0.0,
+        "t_on": -12.0,
+        "t_off": -116.0
+      },
+      "flags": [
+        "p_weak"
+      ]
+    }
+  ]
+}
