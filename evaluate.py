@@ -6,14 +6,22 @@ import warnings
 import torch
 import numpy as np
 import matplotlib.pyplot as plt
-import seaborn as sns
+try:
+    import seaborn as sns
+except ImportError:
+    sns = None
 
-from tqdm import tqdm
-from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
+try:
+    from tqdm import tqdm
+except ImportError:
+    def tqdm(iterable, *args, **kwargs):
+        return iterable
+
 from torch.utils.data import DataLoader
 
 from model.model import UNet1D, DENS_ECG_segmenter, MCGSegmenter
 from model.data_loader import ECGFullDataset
+from model.trainer import _classification_metrics
 import random
 
 # Constants
@@ -34,33 +42,28 @@ except Exception as e:
     print(f"Failed to determine device, defaulting to CPU. Error: {e}")
     DEVICE = torch.device("cpu")
 
-def load_model(load_dir, device):
-    best_model_path = os.path.join(load_dir, "checkpoints/best/model.pth")
+def load_model(load_dir, device, checkpoint_subdir="checkpoints/best"):
+    best_model_path = os.path.join(load_dir, checkpoint_subdir, "model.pth")
     config_path = os.path.join(load_dir, "config.json")
 
     if not os.path.exists(best_model_path) or not os.path.exists(config_path):
         raise FileNotFoundError(f"Model files not found in {load_dir}")
 
-    # Load model parameters
     with open(config_path, "r") as f:
         model_params = json.load(f)
 
     model = UNet1D(**model_params)
-
-    try:
-        model.load_state_dict(torch.load(best_model_path, map_location=device))
-        model.to(device)
-        model.eval()
-    except RuntimeError as e:
-        raise
-    
+    model.load_state_dict(torch.load(best_model_path, map_location=device, weights_only=True))
+    model.to(device)
+    model.eval()
     return model
 
 
-def sample_from_model(model, device, data: torch.Tensor, min_duration_sec: float = 0.04):
+def sample_from_model(
+    model, device, data: torch.Tensor, min_duration_sec: float = 0.04, flip_tta: bool = False
+):
     if data.numel() == 0:
         warnings.warn("No data to segment.")
-        batch_size = data.shape[0]
         return []
 
     max_len = 2000
@@ -71,12 +74,17 @@ def sample_from_model(model, device, data: torch.Tensor, min_duration_sec: float
     data = data.to(device)
 
     with torch.no_grad():
-        logits = model(data)
-        probabilities = torch.softmax(logits, dim=-1)
-        confidence_scores_pt, predicted_indices_pt = torch.max(probabilities, dim=-1)
+        if flip_tta:
+            doubled = torch.cat([data, -data], dim=0)
+            probs = torch.softmax(model(doubled), dim=-1)
+            n = data.shape[0]
+            probabilities = 0.5 * (probs[:n] + probs[n:])
+        else:
+            logits = model(data)
+            probabilities = torch.softmax(logits, dim=-1)
+        _, predicted_indices_pt = torch.max(probabilities, dim=-1)
 
     predicted_indices = predicted_indices_pt.cpu().numpy()
-    confidence_scores = confidence_scores_pt.cpu().numpy()
 
     batch_size, time_steps = predicted_indices.shape
 
@@ -256,21 +264,19 @@ def evaluate_detection_metrics(all_preds, all_labels, sequence_length, sample_ra
             print(f"  Sensitivity (Se): {Se:.4f}, Precision (PPV): {PPV:.4f}, F1 Score: {F1:.4f}")
 
 
-def evaluate(model, dataloader, device, num_classes, output_dir, sequence_length):
+def evaluate(model, dataloader, device, num_classes, output_dir, sequence_length, flip_tta=False, no_plots=False):
     model.eval()
     all_preds, all_labels = [], []
-    # Liste zum Speichern eines zufälligen Samples
     random_sample = None
-    random_batch_idx = random.randint(0, len(dataloader) - 1)
+    random_batch_idx = random.randint(0, len(dataloader) - 1) if len(dataloader) > 0 else -1
 
-    for batch_idx, (x, y) in enumerate(tqdm(dataloader, desc="Evaluating", leave=False)):
+    for batch_idx, (x, y) in enumerate(tqdm(dataloader, desc="Evaluating", leave=False, disable=not os.isatty(1))):
         x, y = x.to(device), y.to(device).long()
-        preds = sample_from_model(model, device, x)
+        preds = sample_from_model(model, device, x, flip_tta=flip_tta)
         all_preds.extend(preds)
         all_labels.extend(y.cpu().flatten().tolist())
 
-        # Speichere Daten für das zufällige Sample
-        if batch_idx == random_batch_idx:
+        if not no_plots and batch_idx == random_batch_idx:
             random_sample = {
                 'signal': x.cpu().numpy()[0],
                 'true_labels': y.cpu().numpy()[0],
@@ -278,8 +284,7 @@ def evaluate(model, dataloader, device, num_classes, output_dir, sequence_length
                 'batch_idx': batch_idx
             }
 
-    # Visualisiere das zufällige Sample
-    if random_sample is not None:
+    if not no_plots and random_sample is not None:
         plot_segmented_signal(
             signal=random_sample['signal'],
             ground_truth=random_sample['true_labels'],
@@ -289,23 +294,37 @@ def evaluate(model, dataloader, device, num_classes, output_dir, sequence_length
             filename_prefix=f"ecg_segment_random_batch_{random_sample['batch_idx']}"
         )
 
-    acc = accuracy_score(all_labels, all_preds)
-    print(f"\nAccuracy: {acc:.4f}")
-    print(classification_report(all_labels, all_preds, target_names=[CLASS_NAMES.get(i, f"Class {i}") for i in range(num_classes)], digits=4))
+    acc, macro_f1, cm, prec, rec, f1_cls = _classification_metrics(
+        all_labels, all_preds, num_classes=num_classes
+    )
+    print(f"\nAccuracy: {acc:.4f} | Macro F1: {macro_f1:.4f}")
+    for i in range(num_classes):
+        name = CLASS_NAMES.get(i, f"Class {i}")
+        print(f"  {name:>8}: prec={prec[i]:.4f} rec={rec[i]:.4f} f1={f1_cls[i]:.4f} support={int(cm[i].sum())}")
 
-    cm = confusion_matrix(all_labels, all_preds, labels=range(num_classes))
-    cm_percent = cm.astype('float') / cm.sum(axis=1, keepdims=True) * 100
+    if not no_plots:
+        row_sums = np.maximum(cm.sum(axis=1, keepdims=True), 1)
+        cm_percent = cm.astype('float') / row_sums * 100
 
-    plt.figure(figsize=(8, 6))
-    sns.heatmap(cm_percent, annot=True, fmt='.1f', cmap='Blues',
-                xticklabels=CLASS_NAMES.values(), yticklabels=CLASS_NAMES.values(),
-                cbar_kws={'label': 'Percentage (%)'})
-    plt.title("Confusion Matrix (%)")
-    plt.xlabel("Predicted")
-    plt.ylabel("True")
-    plt.tight_layout()
-    plt.savefig(os.path.join(output_dir, "confusion_matrix.png"), bbox_inches='tight')
-    plt.close()
+        plt.figure(figsize=(8, 6))
+        if sns is not None:
+            sns.heatmap(cm_percent, annot=True, fmt='.1f', cmap='Blues',
+                        xticklabels=CLASS_NAMES.values(), yticklabels=CLASS_NAMES.values(),
+                        cbar_kws={'label': 'Percentage (%)'})
+        else:
+            plt.imshow(cm_percent, cmap='Blues', vmin=0, vmax=100)
+            plt.colorbar(label='Percentage (%)')
+            plt.xticks(range(num_classes), list(CLASS_NAMES.values()))
+            plt.yticks(range(num_classes), list(CLASS_NAMES.values()))
+            for r in range(num_classes):
+                for c in range(num_classes):
+                    plt.text(c, r, f"{cm_percent[r, c]:.1f}", ha="center", va="center")
+        plt.title("Confusion Matrix (%)")
+        plt.xlabel("Predicted")
+        plt.ylabel("True")
+        plt.tight_layout()
+        plt.savefig(os.path.join(output_dir, "confusion_matrix.png"), bbox_inches='tight')
+        plt.close()
 
     evaluate_detection_metrics(all_preds, all_labels, sequence_length)
     return acc
@@ -313,37 +332,49 @@ def evaluate(model, dataloader, device, num_classes, output_dir, sequence_length
 
 def main():
     parser = argparse.ArgumentParser("Evaluate ECG Segmenter")
-    parser.add_argument("--load_dir", type=str, default="MCG_segmentation/trained_models/UNet_1D_15M",)
+    parser.add_argument("--load_dir", type=str, default="MCG_segmentation/trained_models/UNet_1D_15M")
+    parser.add_argument("--checkpoint_subdir", type=str, default="checkpoints/best")
     parser.add_argument("--data_dir_test", type=str, default="MCG_segmentation/Datasets/test")
     parser.add_argument("--output_dir", type=str, default="MCG_segmentation/trained_models/UNet_1D_15M/evaluation_results")
-    parser.add_argument("--eval_batch_size", type=int, default=16)
-    parser.add_argument("--num_workers", type=int, default=4)
+    parser.add_argument("--eval_batch_size", type=int, default=32)
+    parser.add_argument("--num_workers", type=int, default=0)
     parser.add_argument("--sequence_length", type=int, default=1250)
+    parser.add_argument("--flip_tta", action="store_true", help="Average probabilities over x and -x")
+    parser.add_argument("--no_plots", action="store_true", help="Skip saving plots")
     args = parser.parse_args()
 
-    # Create output directory
-    os.makedirs(args.output_dir, exist_ok=True)
+    if not args.no_plots:
+        os.makedirs(args.output_dir, exist_ok=True)
 
-    # Load model
-    model = load_model(args.load_dir, DEVICE)
-    print(f"Model loaded from {args.load_dir}")
+    model = load_model(args.load_dir, DEVICE, checkpoint_subdir=args.checkpoint_subdir)
+    print(f"Model loaded from {args.load_dir} ({args.checkpoint_subdir})")
 
-    # Load evaluation dataset
-    eval_dataset = ECGFullDataset(args.data_dir_test, sequence_length=args.sequence_length, augmentation_prob=0.00, baseline_wander_mag=0.0, gaussian_noise_std=0.00, overlap=0)
+    eval_dataset = ECGFullDataset(
+        args.data_dir_test,
+        sequence_length=args.sequence_length,
+        sinusoidal_noise_mag=0.0,
+        augmentation_prob=0.0,
+        baseline_wander_mag=0.0,
+        gaussian_noise_std=0.0,
+        overlap=0,
+    )
     eval_dataloader = DataLoader(
         eval_dataset,
         batch_size=args.eval_batch_size,
         shuffle=False,
         num_workers=args.num_workers,
-        pin_memory=True if DEVICE.type == "cuda" else False
+        pin_memory=True if DEVICE.type == "cuda" else False,
     )
 
-    # Evaluate
-    print(f"Evaluating on {len(eval_dataset)} samples...")
-    accuracy = evaluate(model, eval_dataloader, DEVICE, 4, args.output_dir, args.sequence_length)
-    
+    print(f"Evaluating on {len(eval_dataset)} samples (flip_tta={args.flip_tta})...")
+    accuracy = evaluate(
+        model, eval_dataloader, DEVICE, 4, args.output_dir, args.sequence_length,
+        flip_tta=args.flip_tta, no_plots=args.no_plots,
+    )
+
     print(f"\nFinal Accuracy: {accuracy:.4f}")
-    print(f"Results saved to: {args.output_dir}")
+    if not args.no_plots:
+        print(f"Results saved to: {args.output_dir}")
 
 if __name__ == "__main__":
     main()

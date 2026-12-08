@@ -2,9 +2,11 @@ venv
 MCG_segmentation/Datasets/base/ludb/raw
 MCG_segmentation/Datasets/base/qtdb/raw
 !**/__pycache__/
-!**/optimizer.pth
 __pycache__
 */__pycache__
 !**/.DS_Store
 .DS_Store
 Data
+trained_models/*/checkpoints/checkpoint_epoch_*/
+trained_models/*/checkpoints/*/optimizer.pth
+trained_models/*/checkpoints/*/lr_scheduler.pth

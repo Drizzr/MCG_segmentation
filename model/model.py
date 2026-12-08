@@ -223,33 +223,64 @@ class ConvBlock1D(nn.Module):
 
 
 class MHSA1D(nn.Module):
-    def __init__(self, embed_dim, num_heads, dropout=0.5):
+    def __init__(self, embed_dim, num_heads, dropout=0.5, residual=False):
         super().__init__()
-        self.attn = nn.MultiheadAttention(embed_dim, num_heads, batch_first=True, dropout=dropout)     # drop out nur für xl version
-    
+        self.residual = residual
+        self.attn = nn.MultiheadAttention(embed_dim, num_heads, batch_first=True, dropout=dropout)
+        if self.residual:
+            self.norm = nn.LayerNorm(embed_dim)
+            self.out_dropout = nn.Dropout(dropout)
+
     def forward(self, x):
-        # x: (B, C, T) → (B, T, C)
-        x = x.permute(0, 2, 1)
-        x, _ = self.attn(x, x, x)
-        return x.permute(0, 2, 1)  # Back to (B, C, T)
+        # x: (B, C, T) -> (B, T, C)
+        x_seq = x.permute(0, 2, 1)
+        if not self.residual:
+            out, _ = self.attn(x_seq, x_seq, x_seq)
+            return out.permute(0, 2, 1)
+        # Shift-equivariant Pre-LN residual self-attention (no absolute PE, so L=500 -> L=1250 extrapolates cleanly)
+        h = self.norm(x_seq)
+        attn_out, _ = self.attn(h, h, h)
+        out = x_seq + self.out_dropout(attn_out)
+        return out.permute(0, 2, 1)
 
 
 class UNet1D(nn.Module):
-    def __init__(self, num_classes=4, input_channels=1, features=[64, 128, 256, 512], dropout=0.4, num_heads=8):  # 900k dropout = 0. , num heads = 4 f, [32, 64, 128]
+    def __init__(
+        self,
+        num_classes=4,
+        input_channels=1,
+        features=[64, 128, 256, 512],
+        dropout=0.4,
+        num_heads=8,
+        residual_mhsa=False,
+    ):
         super().__init__()
-        
+        self.config = {
+            "num_classes": num_classes,
+            "input_channels": input_channels,
+            "features": list(features),
+            "dropout": dropout,
+            "num_heads": num_heads,
+            "residual_mhsa": residual_mhsa,
+        }
+
         self.encoder_blocks = nn.ModuleList()
         self.pool = nn.MaxPool1d(2)
-        
+
         # Encoder
         in_ch = input_channels
         for feat in features:
             self.encoder_blocks.append(ConvBlock1D(in_ch, feat))
             in_ch = feat
-        
+
         # Bottleneck + MHSA
         self.bottleneck_conv = ConvBlock1D(features[-1], features[-1] * 2)
-        self.mhsa = MHSA1D(features[-1] * 2, num_heads=num_heads, dropout=dropout)  
+        self.mhsa = MHSA1D(
+            features[-1] * 2,
+            num_heads=num_heads,
+            dropout=dropout,
+            residual=residual_mhsa,
+        )
         
         # Decoder
         self.upconvs = nn.ModuleList()
